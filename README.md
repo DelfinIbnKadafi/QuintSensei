@@ -2,44 +2,77 @@
 
 A cozy, interactive learning nook featuring characters from *The Quintessential Quintuplets*.
 
-## How it works?
+## How It Works
 
-Ask a question and settle in: the AI router sends it to the backend, where Kokoro TTS (`af_heart`) gives the reply a warm voice. RVC (Retrieval-based Voice Conversion) then transforms the audio into a Nakano sisters-style voice. The frontend plays the reply alongside an animation.
+Ask a question, settle in, and choose a Nakano sister to listen to. QuintSensei sends your question through the AI router to the backend, where Kokoro TTS (`af_heart`) creates a warm voice response. RVC (Retrieval-based Voice Conversion) then gives the audio a Nakano-style voice, and the frontend plays the result with an animation.
 
 ## Installation
 
-### Text to Speech
+### 1. Set Up Python
 
-Settle in, brew your favorite drink, and let Kokoro give your teachers a warm, welcoming voice.
+Make sure Python 3.12 is installed. You can download it from [Python 3.12.10](https://www.python.org/downloads/release/python-31210/).
 
-#### 1. Create a cozy little workspace
-
-Make sure Python 3.12 is ready for you. [Install it here](https://www.python.org/downloads/release/python-31210).
-
-Snuggle into the `text-to-speech` folder, then create and enter a virtual environment:
+Create and activate a virtual environment:
 
 ```bash
-python -3.12 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-#### 2. Gather the essentials
-
-With your cozy workspace ready, gather everything Kokoro needs:
+Install the project dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-#### 3. Give Kokoro a quick hello
+### 2. Set Up Text to Speech
 
-Run a test and let Kokoro settle in. This may download the files it needs the first time:
+Open the `tts/` folder:
+
+```bash
+cd tts
+```
+
+#### Create config
+
+Copy the `config.json.example` to `config.json`.
+
+```bash
+mv config.json.example config.json
+```
+
+#### Create an API key
+
+Generate a TTS API key:
+
+```bash
+python key.py
+```
+
+Save the key that appears in the terminal. It is not shown again by this script.
+
+#### Run a voice test
+
+Open the `./test` folder first, if you're in the tts folder, open the parents folder first.
+
+```bash
+cd ..
+```
+
+Then open test folder.
+
+```bash
+cd test
+```
+
+Run the test script to check that Kokoro TTS is working:
 
 ```bash
 python test-tts.py
 ```
-You also hear the test of text to speech in ``text-to-speech/output`` (Is not Nakano voice, just tts).
 
-### License
+The first run may take a little longer while Kokoro downloads the files it needs. Test audio is saved in `tts/output`. This initial recording uses the Kokoro voice and is not yet converted to a Nakano voice.
 
-MIT License.
+## License
+
+This project is licensed under the [MIT License](LICENSE).

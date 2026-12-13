@@ -1,21 +1,49 @@
 import gc
+import json
 from pathlib import Path
-
 import numpy as np
 import soundfile as sf
+from abc import ABC, abstractmethod
 
-from base import BaseTTS
+class BaseTTS(ABC):
+    @abstractmethod
+    def load(self) -> None:
+        pass
+
+    @abstractmethod
+    def unload(self) -> None:
+        pass
+
+    @abstractmethod
+    def generate(
+        self,
+        text: str,
+        output_path: str | Path,
+        voice: str | None = None,
+        speed: float = 1.0
+    ) -> dict:
+        pass
 
 class KokoroTTS(BaseTTS):
-
     SAMPLE_RATE = 24000
 
-    def __init__(self):
+    def __init__(self, voice_config_path: str | Path = "../tts/config.json"):
         self.pipeline = None
+        self.voice_config_path = Path(voice_config_path)
+        self.default_voice = None
 
     def load(self) -> None:
         if self.pipeline is not None:
             return
+
+        with self.voice_config_path.open("r", encoding="utf-8") as config_file:
+            config = json.load(config_file)
+
+        self.default_voice = config.get("voice_model")
+        if not isinstance(self.default_voice, str) or not self.default_voice.strip():
+            raise ValueError(
+                f"The JSON config {self.voice_config_path} must contain a non-empty 'voice' value"
+            )
 
         from kokoro import KPipeline
 
@@ -34,7 +62,7 @@ class KokoroTTS(BaseTTS):
         self,
         text: str,
         output_path: str | Path,
-        voice: str = "af_heart",
+        voice: str | None = None,
         speed: float = 1.0
     ) -> dict:
 
@@ -43,6 +71,10 @@ class KokoroTTS(BaseTTS):
 
         if not text.strip():
             raise ValueError("Text cannot be empty")
+
+        voice = voice or self.default_voice
+        if not voice:
+            raise RuntimeError("No voice configured; set 'voice' in the JSON config")
 
         if not 0.5 <= speed <= 2.0:
             raise ValueError("Speed must be between 0.5 and 2.0")

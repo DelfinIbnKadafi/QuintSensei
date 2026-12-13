@@ -1,12 +1,18 @@
 from flask import Flask, jsonify, request
 from dotenv import *
 import os
-from kokoro_tts import KokoroTTS
 import random
+from pathlib import Path
+import sys
 
 app = Flask(__name__)
 
 load_dotenv()
+
+parent_dir = str(Path(__file__).resolve().parent.parent)
+if parent_dir not in sys.path:
+    sys.path.insert(0, parent_dir)
+from tts.kokoro_tts import KokoroTTS
 
 tts_key = os.getenv(("TTS_KEY"))
 tts = KokoroTTS()
@@ -22,14 +28,19 @@ def CreateTTS():
 			return jsonify({"code": 401})
 		if "text" not in data:
 			return jsonify({"code": 400})
-		file_code = random.randint(100, 999)
-		file_name = f"output/{file_code}.wav"
+		
+		file_name = "none.wav"
+
+		if "output" not in data:
+			file_code = random.randint(100, 999)
+			file_name = f"../tts/output/{file_code}.wav"
+		else:
+			file_name = data["output"]
+
 		tts.generate(text=data["text"], output_path=file_name, voice="af_heart", speed=1.0)
 		return jsonify({"code": 200, "output": file_name})
 	else:
 		return jsonify({"code": 400})
-
-	return jsonify({"code": 400})
 
 if __name__ == "__main__":
 	app.run(host="0.0.0.0", port=7637, debug=True)

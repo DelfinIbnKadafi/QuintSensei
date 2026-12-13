@@ -1,0 +1,27 @@
+import requests
+from dotenv import *
+import os
+import os
+from pathlib import Path
+
+load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent / ".env")
+
+tts_key = os.getenv(("TTS_KEY"))
+
+try:
+    data = {
+        "tts_key": tts_key,
+        "text": "This is QuintSensei test backend",
+        "output": "../tts/output/test.wav"
+    }
+
+    result = requests.post("http://localhost:7637/createtts", json=data).json()
+
+    if result["code"] == 401:
+        print("Error Code 401")
+    elif result["code"] == 400:
+        print("Error Code 400")
+    elif result["code"] == 200:
+        print("Output :", result["output"])
+finally:
+    print("Test post done")

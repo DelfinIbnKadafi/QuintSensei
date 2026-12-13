@@ -1,4 +1,4 @@
-from kokoro_tts import KokoroTTS
+from tts.kokoro_tts import KokoroTTS
 
 tts = KokoroTTS()
 
@@ -12,7 +12,6 @@ try:
         text="Hello! Welcome to QuintSensei. "
              "Today, we are going to learn something interesting.",
         output_path="output/test.wav",
-        voice="af_heart",
         speed=1.0
     )
 
