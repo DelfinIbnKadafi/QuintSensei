@@ -11,8 +11,9 @@ tts_key = os.getenv(("TTS_KEY"))
 try:
     data = {
         "tts_key": tts_key,
-        "text": "This is QuintSensei test backend",
-        "output": "../tts/output/test.wav"
+        "text": "Hello, my best boy, your mom is in here baby, ummm! my boy, will you marry me when you grow up?",
+        "output": "../tts/output/test.wav",
+        "speed": 0.6
     }
 
     result = requests.post("http://localhost:7637/createtts", json=data).json()

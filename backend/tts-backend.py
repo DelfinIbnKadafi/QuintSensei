@@ -25,9 +25,9 @@ def CreateTTS():
 
 	if data and "tts_key" in data:
 		if data["tts_key"] != tts_key:
-			return jsonify({"code": 401})
+			return jsonify({"code": 401}), 401
 		if "text" not in data:
-			return jsonify({"code": 400})
+			return jsonify({"code": 400}), 400
 		
 		file_name = "none.wav"
 
@@ -37,12 +37,17 @@ def CreateTTS():
 		else:
 			file_name = data["output"]
 
-		tts.generate(text=data["text"], output_path=file_name, voice="af_heart", speed=1.0)
-		return jsonify({"code": 200, "output": file_name})
+		speed_voice = 1.0
+
+		if "speed" in data:
+			speed_voice = data["speed"]
+
+		tts.generate(text=data["text"], output_path=file_name, voice="af_heart", speed=speed_voice)
+		return jsonify({"code": 200, "output": file_name}), 200
 	else:
-		return jsonify({"code": 400})
+		return jsonify({"code": 400}), 400
 
 if __name__ == "__main__":
-	app.run(host="0.0.0.0", port=7637, debug=True)
+	app.run(host="0.0.0.0", port=7637, debug=False)
 
 tts.unload()

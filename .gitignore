@@ -4,3 +4,4 @@ tts/__pycache__/
 .env
 tts/config.json
 backend/__pycache__/
+*.wav
