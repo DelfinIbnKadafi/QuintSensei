@@ -1,3 +1,4 @@
 .vscode/
 text-to-speech/.venv/
 text-to-speech/__pycache__/
+text-to-speech/.env
