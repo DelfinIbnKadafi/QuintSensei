@@ -12,10 +12,12 @@ from rvc_python.infer import RVCInference
 
 MODEL_DIR = Path(__file__).resolve().parent / "models"
 MODEL_PATHS = {
-    "miku": MODEL_DIR / "miku.pth"
+    "miku": MODEL_DIR / "miku.pth",
+    "ichika": MODEL_DIR / "ichika.pth"
 }
 INDEX_PATHS = {
-    "miku": MODEL_DIR / "miku.index"
+    "miku": MODEL_DIR / "miku.index",
+    "ichika": MODEL_DIR / "ichika.index"
 }
 MODEL_VERSION = "v2"
 DEVICE = "cuda:0"
