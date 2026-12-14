@@ -49,7 +49,7 @@ def CreateTTS():
 if __name__ == "__main__":
 	with open("config.json", "r", encoding="utf-8") as f:
 		data = json.load(f)
-	print(f"Backend TTS run on {data["host"]}:{data["port"]}")
-	app.run(host=data["host"], port=data["port"], debug=False)
+	print(f"Backend TTS run on {data["tts"]["host"]}:{data["tts"]["port"]}")
+	app.run(host=data["tts"]["host"], port=data["tts"]["port"], debug=False)
 
 tts.unload()
