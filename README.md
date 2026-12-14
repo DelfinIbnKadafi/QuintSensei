@@ -122,7 +122,6 @@ The output test will saved in `/rvc/output/test.wav`.
 
 Set `TTS_KEY` and `RVC_KEY` in the project-root `.env` file; each key must be at least 16 ASCII characters. Configure each service's host and port in `backend/config.json`, then start each backend from the `backend/` directory in separate terminals:
 
-
 Python 3.12 Environment
 
 ```bash
