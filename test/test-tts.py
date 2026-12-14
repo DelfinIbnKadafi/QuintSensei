@@ -16,10 +16,10 @@ try:
     print("[TTS] Generating audio...")
 
     result = tts.generate(
-        text="Hello! Welcome to QuintSensei. "
-             "Today, we are going to learn something interesting.",
+        text="Hello, Delfin. I love you. "
+             "Will you date with me? Please, if you reject it, i will kiss you.",
         output_path="../tts/output/test.wav",
-        speed=1.0
+        speed=0.5
     )
 
     print("[TTS] Generation completed!")

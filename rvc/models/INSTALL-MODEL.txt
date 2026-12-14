@@ -1,4 +1,4 @@
 How To Install Model for Nakano's Sisters
 
 Miku Nakano : https://huggingface.co/mikulover667/mikuu/resolve/main/miku-model.zip
-    Extract the file, then rename all files into miku.pth and miku.index and put all of them into models folder.
+    Extract the file, then rename all files into miku.pth and put all of them into models folder.
