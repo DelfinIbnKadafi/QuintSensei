@@ -2,11 +2,13 @@
 
 A cozy, interactive learning nook featuring characters from *The Quintessential Quintuplets*.
 
+![Frontend board](images/example_frontend.png)
+
 ## How It Works
 
 Ask a question, settle in, and choose a Nakano sister to listen to. QuintSensei sends your question through the AI router to the backend, where Kokoro TTS (`af_heart`) creates a warm voice response. RVC (Retrieval-based Voice Conversion) then gives the audio a Nakano-style voice, and the frontend plays the result with an animation.
 
-![Structure Diagram](/structure.png)
+![Structure Diagram](images/structure.png)
 
 ## System Requirements
 

@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #e8e5dc;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 950px;
+}
+
+.board {
+    position: relative;
+    overflow: hidden;
+    min-height: 480px;
+    padding: 35px;
+    background-color: #174d38;
+    background-image:
+        radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(120deg, rgba(255,255,255,.025), transparent);
+    background-size: 5px 5px, 100% 100%;
+    border: 15px solid #80502c;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 0 25px rgba(0,0,0,.35),
+        0 12px 25px rgba(0,0,0,.25);
+}
+
+.board-content {
+    min-height: 400px;
+    color: #f4f1df;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 21px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.board-content:empty::before {
+    content: "The chalkboard is empty...";
+    color: rgba(255,255,255,.3);
+    font-style: italic;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 16px;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.send {
+    background: #174d38;
+    color: white;
+}
+
+.mic {
+    background: #e8e5dc;
+    color: #174d38;
+}
+
+.mic.active {
+    background: #dc3545;
+    color: white;
+}
+
+button:hover {
+    opacity: .8;
+}
+
+.info {
+    min-height: 14px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: #777;
+}
+
+@media(max-width: 600px) {
+    .board {
+        padding: 20px;
+        border-width: 9px;
+    }
+
+    .board-content {
+        min-height: 350px;
+        font-size: 18px;
+    }
+
+    .controls {
+        gap: 5px;
+    }
+
+    button {
+        padding: 12px;
+    }
+}
+
+.teacher {
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    width: 280px;
+    height: 380px;
+    object-fit: contain;
+    object-position: bottom right;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+}

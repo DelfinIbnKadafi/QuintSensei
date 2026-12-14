@@ -9,7 +9,7 @@ from rvc.rvc_python import RVC
 
 rvc = RVC()
 
-rvc.load(model="miku")
+rvc.load(model="ichika")
 rvc.generate(
     input_file="../tts/output/test.wav",
     output_file="../rvc/output/test.wav"

@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuintSensei</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="board">
+        <div class="board-content" id="board"></div>
+            <img
+                id="teacher"
+                class="teacher"
+                src=""
+                alt="Teacher"
+            >
+    </div>
+
+
+    <form class="controls" id="form">
+
+        <button type="button" class="mic" id="mic" aria-label="Start voice recognition" aria-pressed="false" title="Start voice recognition">
+            🎤
+        </button>
+
+        <input
+            type="text"
+            id="input"
+            placeholder="Ask something..."
+            autocomplete="off"
+        >
+
+        <button class="send" type="submit">
+            Send
+        </button>
+
+    </form>
+
+    <p class="info" id="voice-status" role="status" aria-live="polite"></p>
+
+</div>
+
+<script src="src.js"></script>
+
+</body>
+</html>
