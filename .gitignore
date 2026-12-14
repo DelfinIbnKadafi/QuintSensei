@@ -13,3 +13,5 @@ backend/__pycache__/
 *.index
 
 rvc/venv/
+rvc/config.json
+rvc/__pycache__/

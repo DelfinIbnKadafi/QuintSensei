@@ -1,11 +1,14 @@
+from pathlib import Path
+
 import torch
 from fairseq.data.dictionary import Dictionary
 torch.serialization.add_safe_globals([Dictionary])
 
 from rvc_python.infer import RVCInference
 
+MODEL_DIR = Path(__file__).resolve().parent / "models"
 MODEL_PATHS = {
-    "miku": "models/miku.pth"
+    "miku": MODEL_DIR / "miku.pth"
 }
 
 class RVC:
@@ -18,7 +21,7 @@ class RVC:
             raise KeyError(f"Unknown RVC model: {model}")
 
         model_file = MODEL_PATHS[model]
-        self.rvc.load_model(model_file)
+        self.rvc.load_model(str(model_file))
         self.model = model
 
     def unload(self):

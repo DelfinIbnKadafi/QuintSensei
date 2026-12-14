@@ -1,6 +1,10 @@
 {
     "tts": {
         "host": "localhost",
-        "port": 7637
+        "port": 7771
+    },
+    "rvc": {
+        "host": "localhost",
+        "port": 7772
     }
 }

@@ -6,6 +6,8 @@ A cozy, interactive learning nook featuring characters from *The Quintessential 
 
 Ask a question, settle in, and choose a Nakano sister to listen to. QuintSensei sends your question through the AI router to the backend, where Kokoro TTS (`af_heart`) creates a warm voice response. RVC (Retrieval-based Voice Conversion) then gives the audio a Nakano-style voice, and the frontend plays the result with an animation.
 
+![Structure Diagram](/structure.png)
+
 ## Installation
 
 ### 1. Set Up Python
@@ -49,7 +51,7 @@ Generate a TTS API key:
 python key.py
 ```
 
-Save the key that appears in the terminal. It is not shown again by this script.
+Save the key that appears in the terminal.
 
 #### Run a voice test
 
@@ -81,7 +83,7 @@ Then open `rvc` folder, and make sure you installer python 3.10.0 for this venv 
 Then, create new venv.
 
 ```bash
-py -3.10 -m venv venv
+python -3.10 -m venv venv
 venv\Scripts\activate
 ```
 
@@ -90,6 +92,47 @@ Then install the denpendencies (This version use CPU only for RVC).
 ```bash
 python -m pip install "https://github.com/daswer123/fairseq-windows-prebuild/releases/download/0.12.2/fairseq-0.12.2-cp310-cp310-win_amd64.whl"
 pip install rvc-python
+```
+
+#### Create an API key for RVC
+
+Generate a RVC API key:
+
+```bash
+python key.py
+```
+
+Save the key that appears in the terminal.
+
+#### Set the RVC model
+
+Open `/rvc/models` and read the instruction to install RVC models (e.g Miku, Ichika)'
+
+#### Run a RVC test
+
+Still in 3.10.0 venv, open `test` folder, and run some test/
+
+```bash
+python test-rvc.py
+```
+
+The output test will saved in `/rvc/output/test.wav`.
+
+### 4. Run the backends
+
+Set `TTS_KEY` and `RVC_KEY` in the project-root `.env` file; each key must be at least 16 ASCII characters. Configure each service's host and port in `backend/config.json`, then start each backend from the `backend/` directory in separate terminals:
+
+
+Python 3.12 Environment
+
+```bash
+python tts-backend.py
+```
+
+Python 3.10 Environment
+
+```bash
+python rvc-backend.py
 ```
 
 ## License
