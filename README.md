@@ -8,6 +8,36 @@ Ask a question, settle in, and choose a Nakano sister to listen to. QuintSensei 
 
 ![Structure Diagram](/structure.png)
 
+## System Requirements
+
+### Minimum Specifications
+
+| Hardware | Requirement |
+| --- | --- |
+| RAM | 8 GB |
+| CPU | 4 Logical Cores |
+| GPU | 4 GB VRAM |
+| Storage | 15 GB |
+| Architecture | 64-bit |
+
+### Recommended Specifications
+
+| Hardware | Requirement |
+| --- | --- |
+| RAM | 16 GB |
+| CPU | 6–8 Logical Cores |
+| GPU | 8 GB VRAM |
+| Storage | 25 GB SSD |
+| Architecture | 64-bit |
+
+### Notes
+
+- A dedicated GPU is recommended for faster AI inference.
+- CPU inference may be supported, depending on the selected backend.
+- GPU acceleration requires compatible NVIDIA drivers, CUDA, and PyTorch versions.
+- Actual resource consumption depends on the selected AI models and inference configuration.
+- Additional storage may be required for voice models, dependencies, and generated audio files.
+
 ## Installation
 
 ### 1. Set Up Python
@@ -87,11 +117,12 @@ python -3.10 -m venv venv
 venv\Scripts\activate
 ```
 
-Then install the denpendencies (This version use CPU only for RVC).
+Then install the denpendencies.
 
 ```bash
 python -m pip install "https://github.com/daswer123/fairseq-windows-prebuild/releases/download/0.12.2/fairseq-0.12.2-cp310-cp310-win_amd64.whl"
 pip install rvc-python
+pip install torch==2.1.1+cu118 torchaudio==2.1.1+cu118 --index-url https://download.pytorch.org/whl/cu118
 ```
 
 #### Create an API key for RVC
@@ -110,7 +141,7 @@ Open `/rvc/models` and read the instruction to install RVC models (e.g Miku, Ich
 
 #### Run a RVC test
 
-Still in 3.10.0 venv, open `test` folder, and run some test/
+Still in 3.10.0 venv, open `test` folder, and run some test. And make sure you already have Miku models as test.
 
 ```bash
 python test-rvc.py
