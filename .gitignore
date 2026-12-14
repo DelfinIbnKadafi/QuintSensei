@@ -1,7 +1,15 @@
 .vscode/
 .venv/
-tts/__pycache__/
 .env
+
+tts/__pycache__/
 tts/config.json
+
 backend/__pycache__/
+
 *.wav
+
+*.pth
+*.index
+
+rvc/venv/
