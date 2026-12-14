@@ -1,17 +1,33 @@
-
 import torch
 from fairseq.data.dictionary import Dictionary
-
-# Allow Fairseq Dictionary when loading trusted checkpoints.
 torch.serialization.add_safe_globals([Dictionary])
 
 from rvc_python.infer import RVCInference
 
-rvc = RVCInference()
+MODEL_PATHS = {
+    "miku": "models/miku.pth"
+}
 
-rvc.load_model("models/miku.pth")
+class RVC:
+    def __init__(self):
+        self.rvc = RVCInference()
+        self.model = None
 
-rvc.infer_file(
-    "../tts/output/test.wav",
-    "../rvc/output/test.wav"
-)
+    def load(self, model):
+        if model not in MODEL_PATHS:
+            raise KeyError(f"Unknown RVC model: {model}")
+
+        model_file = MODEL_PATHS[model]
+        self.rvc.load_model(model_file)
+        self.model = model
+
+    def unload(self):
+        if hasattr(self.rvc, "unload_model"):
+            self.rvc.unload_model()
+        self.model = None
+
+    def generate(self, input_file, output_file):
+        if self.model is None:
+            raise RuntimeError("No RVC model is loaded")
+
+        return self.rvc.infer_file(input_file, output_file)
