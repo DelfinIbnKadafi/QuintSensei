@@ -4,6 +4,7 @@ import os
 import random
 from pathlib import Path
 import sys
+import json
 
 app = Flask(__name__)
 
@@ -32,22 +33,23 @@ def CreateTTS():
 		file_name = "none.wav"
 
 		if "output" not in data:
-			file_code = random.randint(100, 999)
+			file_code = random.randint(10000, 99999)
 			file_name = f"../tts/output/{file_code}.wav"
 		else:
 			file_name = data["output"]
-
 		speed_voice = 1.0
-
 		if "speed" in data:
 			speed_voice = data["speed"]
 
 		tts.generate(text=data["text"], output_path=file_name, voice="af_heart", speed=speed_voice)
-		return jsonify({"code": 200, "output": file_name}), 200
+		return jsonify({"code": 200, "output": file_name, "file_code": file_code if "output" not in data else None}), 200
 	else:
 		return jsonify({"code": 400}), 400
 
 if __name__ == "__main__":
-	app.run(host="0.0.0.0", port=7637, debug=False)
+	with open("config.json", "r", encoding="utf-8") as f:
+		data = json.load(f)
+	print(f"Backend TTS run on {data["host"]}:{data["port"]}")
+	app.run(host=data["host"], port=data["port"], debug=False)
 
 tts.unload()

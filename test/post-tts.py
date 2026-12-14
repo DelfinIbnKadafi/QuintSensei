@@ -16,7 +16,9 @@ try:
         "speed": 0.6
     }
 
-    result = requests.post("http://localhost:7637/createtts", json=data).json()
+    host = input("Input TTS backend (e.g http://localhost:7777): ")
+
+    result = requests.post(f"{host}/createtts", json=data).json()
 
     if result["code"] == 401:
         print("Error Code 401")
