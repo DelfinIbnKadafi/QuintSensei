@@ -13,13 +13,15 @@ try:
     print("[TTS] Loading Kokoro...")
     tts.load()
 
+    inpt_text = input("Text : ")
+    inpt_speed = float(input("Speed : "))
+
     print("[TTS] Generating audio...")
 
     result = tts.generate(
-        text="Hello, Delfin. I love you. "
-             "Will you date with me? Please, if you reject it, i will kiss you.",
+        text=inpt_text,
         output_path="../tts/output/test.wav",
-        speed=0.5
+        speed=inpt_speed
     )
 
     print("[TTS] Generation completed!")
