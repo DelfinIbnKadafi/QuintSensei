@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-
+import json
 import requests
 from dotenv import load_dotenv
 
@@ -37,7 +37,10 @@ def main():
         print("RVC_KEY is not set in the project-root .env file.")
         return 1
 
-    host = input("Input RVC backend (e.g http://localhost:7788): ").strip().rstrip("/")
+    with open("../backend/config.json", "r") as j:
+        ahhh = json.load(j)
+
+    host = f"http://{ahhh['rvc']['host']}:{ahhh['rvc']['port']}"
     if not host:
         print("An RVC backend URL is required.")
         return 1

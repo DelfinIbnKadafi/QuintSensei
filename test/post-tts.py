@@ -2,6 +2,7 @@ import requests
 from dotenv import load_dotenv
 import os
 from pathlib import Path
+import json
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parents[1] / ".env")
 
@@ -24,7 +25,10 @@ def main():
         "speed": speed
     }
 
-    host = input("Input TTS backend (e.g http://localhost:7777): ").strip().rstrip("/")
+    with open("../backend/config.json", "r") as j:
+        ahhh = json.load(j)
+
+    host = f"http://{ahhh['tts']['host']}:{ahhh['tts']['port']}"
     if not host:
         print("A TTS backend URL is required.")
         return 1
