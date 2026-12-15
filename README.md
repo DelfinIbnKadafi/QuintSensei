@@ -151,7 +151,19 @@ python test-rvc.py
 
 The output test will saved in `/rvc/output/test.wav`.
 
-### 4. Run the backends
+### 4. Set up GROQ AI
+
+Go to [Groq API](https://console.groq.com/keys) and create your groq api key, then save the api key.
+
+Open env files `.env` in projects root, set the GROQ_API with your api key.
+
+You can test the ai with `test/test-ai.py` :
+
+```bash
+python test-ai.py
+```
+
+### 5. Run the backends
 
 Set `TTS_KEY` and `RVC_KEY` in the project-root `.env` file; each key must be at least 16 ASCII characters. Configure each service's host and port in `backend/config.json`, then start each backend from the `backend/` directory in separate terminals:
 
@@ -166,6 +178,15 @@ Python 3.10 Environment
 ```bash
 python rvc-backend.py
 ```
+
+With the backends running, use a project environment with the requirements installed and run these commands from the project root to test their POST endpoints:
+
+```bash
+python test/post-tts.py
+python test/post-rvc.py
+```
+
+Each script prompts for its backend URL. The RVC POST test loads the `ichika` model by default and converts `tts/output/test.wav`.
 
 ## License
 

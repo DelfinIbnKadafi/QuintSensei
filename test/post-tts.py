@@ -1,14 +1,16 @@
 import requests
-from dotenv import *
-import os
+from dotenv import load_dotenv
 import os
 from pathlib import Path
 
-load_dotenv(dotenv_path=Path(__file__).resolve().parent.parent / ".env")
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[1] / ".env")
 
-tts_key = os.getenv(("TTS_KEY"))
+def main():
+    tts_key = os.getenv("TTS_KEY")
+    if not tts_key:
+        print("TTS_KEY is not set in the project-root .env file.")
+        return 1
 
-try:
     data = {
         "tts_key": tts_key,
         "text": "Hello, my best boy, your mom is in here baby, ummm! my boy, will you marry me when you grow up?",
@@ -16,15 +18,37 @@ try:
         "speed": 0.6
     }
 
-    host = input("Input TTS backend (e.g http://localhost:7777): ")
+    host = input("Input TTS backend (e.g http://localhost:7777): ").strip().rstrip("/")
+    if not host:
+        print("A TTS backend URL is required.")
+        return 1
 
-    result = requests.post(f"{host}/createtts", json=data).json()
+    try:
+        response = requests.post(f"{host}/createtts", json=data, timeout=300)
+    except requests.RequestException as exc:
+        print(f"TTS request failed: {exc}")
+        return 1
 
-    if result["code"] == 401:
-        print("Error Code 401")
-    elif result["code"] == 400:
-        print("Error Code 400")
-    elif result["code"] == 200:
-        print("Output :", result["output"])
-finally:
-    print("Test post done")
+    try:
+        result = response.json()
+    except ValueError:
+        print(f"TTS backend returned invalid JSON (HTTP {response.status_code}).")
+        return 1
+
+    if response.status_code != 200 or not isinstance(result, dict) or result.get("code") != 200:
+        code = result.get("code") if isinstance(result, dict) else None
+        print(f"TTS request failed (code {code or response.status_code}).")
+        return 1
+
+    output = result.get("output")
+    if not isinstance(output, str) or not output:
+        print("TTS backend response did not include an output path.")
+        return 1
+
+    print("Output :", output)
+    print("Test POST completed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
