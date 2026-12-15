@@ -13,7 +13,7 @@ function setTeacher(teacher_name, expression) {
     teacher.src = `character/${teacher_name}_${expression}.png`;
 }
 
-setTeacher("miku", "welcome");
+setTeacher("miku", "idle");
 
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
