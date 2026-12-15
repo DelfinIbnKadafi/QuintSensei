@@ -43,6 +43,7 @@ def main():
         return 1
 
     model = input("RVC model [default miku]: ").strip() or "miku"
+    inpt = input("Input file (e.g ../tts/output/test.wav): ")
     auth_data = {"rvc_key": rvc_key}
     loaded = post_json(
         f"{host}/loadmodelrvc",
@@ -53,7 +54,7 @@ def main():
 
     result = post_json(
         f"{host}/creatervc",
-        {**auth_data, "input_file": "../tts/output/test.wav"}
+        {**auth_data, "input_file": inpt}
     )
     if result is None:
         return 1

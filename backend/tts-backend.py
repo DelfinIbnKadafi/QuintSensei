@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import secrets
 import sys
+from uuid import uuid4
 
 app = Flask(__name__)
 
@@ -72,7 +73,7 @@ def CreateTTS():
     if not math.isfinite(speed_voice) or not 0.5 <= speed_voice <= 2.0:
         return jsonify({"code": 400}), 400
 
-    file_code = None
+    file_code = uuid4().hex
     if "output" not in data:
         while True:
             file_code = secrets.randbelow(900_000_000_000) + 100_000_000_000

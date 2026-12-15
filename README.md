@@ -125,6 +125,7 @@ Then install the denpendencies.
 python -m pip install "https://github.com/daswer123/fairseq-windows-prebuild/releases/download/0.12.2/fairseq-0.12.2-cp310-cp310-win_amd64.whl"
 pip install rvc-python
 pip install torch==2.1.1+cu118 torchaudio==2.1.1+cu118 --index-url https://download.pytorch.org/whl/cu118
+pip install flask dotenv
 ```
 
 #### Create an API key for RVC

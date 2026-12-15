@@ -11,11 +11,17 @@ def main():
         print("TTS_KEY is not set in the project-root .env file.")
         return 1
 
+    text = input("Input text to synthesize: ")
+    try:
+        speed = float(input("Input speech speed: "))
+    except ValueError:
+        print("Speech speed must be a number.")
+        return 1
+
     data = {
         "tts_key": tts_key,
-        "text": "Hello, my best boy, your mom is in here baby, ummm! my boy, will you marry me when you grow up?",
-        "output": "../tts/output/test.wav",
-        "speed": 0.6
+        "text": text,
+        "speed": speed
     }
 
     host = input("Input TTS backend (e.g http://localhost:7777): ").strip().rstrip("/")
