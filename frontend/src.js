@@ -5,6 +5,8 @@ const mic = document.getElementById("mic");
 const voiceStatus = document.getElementById("voice-status");
 const teacher = document.getElementById("teacher");
 
+let teacher_now = "miku";
+
 function setBoardText(text) {
     board.textContent = text;
 }
@@ -13,10 +15,10 @@ function setTeacher(teacher_name, expression) {
     teacher.src = `character/${teacher_name}_${expression}.png`;
 }
 
-setTeacher("miku", "idle");
+setTeacher(teacher_now, "idle");
 
+// speech recognition
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
 if (!SpeechRecognition) {
     mic.disabled = true;
     voiceStatus.textContent = "Voice recognition is not supported by this browser.";
@@ -100,10 +102,24 @@ if (!SpeechRecognition) {
     });
 }
 
+
+function PlayThinkVoice(char) {
+    if (char === "miku") {
+        const audio = new Audio("voice/miku_think.wav");
+        audio.loop = false;
+        audio.volume = 1.0;
+        audio.play().catch(() => {
+            voiceStatus.textContent = "Could not play the thinking voice. Check that voice/miku_think.wav exists and is in a supported audio format.";
+        });
+    }
+}
+
+
 form.addEventListener("submit", async function ask(submit) {
     submit.preventDefault();
 
     const text = input.value.trim();
     
     // interact with backend
+    PlayThinkVoice(teacher_now);
 });
