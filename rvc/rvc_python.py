@@ -20,25 +20,20 @@ INDEX_PATHS = {
     "ichika": MODEL_DIR / "ichika.index"
 }
 MODEL_VERSION = "v2"
-DEVICE = "cuda:0"
 
 class RVC:
     def __init__(self):
-        # Do not silently fall back to CPU.
-        if torch.version.cuda is None:
-            raise RuntimeError(
-                "PyTorch was installed without CUDA support. "
-                "Install a CUDA-enabled PyTorch build."
-            )
-        if not torch.cuda.is_available():
-            raise RuntimeError(
-                "CUDA is unavailable. Check your NVIDIA driver, "
-                "PyTorch CUDA build, and GPU compatibility."
-            )
-        self.device = DEVICE
+        if torch.cuda.is_available():
+            self.device = "cuda"
+            device_name = torch.cuda.get_device_name(0)
+        else:
+            self.device = "cpu"
+            device_name = "CPU"
+
         self.rvc = RVCInference(device=self.device)
         self.model = None
-        print(f"RVC initialized on {torch.cuda.get_device_name(0)}")
+
+        print(f"RVC initialized on {device_name}")
     def load(self, model):
         if model not in MODEL_PATHS:
             raise KeyError(f"Unknown RVC model: {model}")

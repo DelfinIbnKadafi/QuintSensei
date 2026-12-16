@@ -34,11 +34,12 @@ Ask a question, settle in, and choose a Nakano sister to listen to. QuintSensei 
 
 ### Notes
 
-- A dedicated GPU is recommended for faster AI inference.
-- CPU inference may be supported, depending on the selected backend.
-- GPU acceleration requires compatible NVIDIA drivers, CUDA, and PyTorch versions.
-- Actual resource consumption depends on the selected AI models and inference configuration.
-- Additional storage may be required for voice models, dependencies, and generated audio files.
+- A dedicated GPU is recommended to accelerate AI inference and improve processing performance.
+- CPU-based inference is supported when the selected AI backend and its dependencies provide CPU compatibility. However, processing may be significantly slower.
+- NVIDIA GPU acceleration requires a compatible GPU, drivers, CUDA-enabled PyTorch build, and supported library versions.
+- Minimum and recommended hardware requirements may vary depending on the selected AI models, backend implementations, and inference settings.
+- Additional disk space is required for AI models, model indexes, dependencies, temporary processing data, and generated audio files.
+- Actual RAM, VRAM, CPU, and storage usage depends on the workload and model configuration.
 
 ## Installation
 
@@ -140,7 +141,7 @@ Save the key that appears in the terminal.
 
 #### Set the RVC model
 
-Open `/rvc/models` and read the instruction to install RVC models (e.g Miku, Ichika)'
+Open `/rvc/models` and read the instruction to install RVC models (e.g Miku, Ichika)
 
 #### Run a RVC test
 
