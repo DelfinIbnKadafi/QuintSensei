@@ -180,11 +180,11 @@ Python 3.10 Environment
 python rvc-backend.py
 ```
 
-With the backends running, use a project environment with the requirements installed and run these commands from the project root to test their POST endpoints:
+With the backends running, use a project environment with the requirements installed and run these commands from the `test` folder to test their POST endpoints:
 
 ```bash
-python test/post-tts.py
-python test/post-rvc.py
+python post-tts.py
+python post-rvc.py
 ```
 
 Each script prompts for its backend URL. The RVC POST test loads the `ichika` model by default and converts `tts/output/test.wav`.
