@@ -209,7 +209,7 @@ def chat():
         return jsonify({"error": "The question is too long. Keep it under 4,000 characters."}), 400
 
     character = data.get("character", "miku")
-    if character not in ALLOWED_CHARACTERS:
+    if not isinstance(character, str) or character not in ALLOWED_CHARACTERS:
         return jsonify({"error": "That character is not available yet."}), 400
 
     try:
