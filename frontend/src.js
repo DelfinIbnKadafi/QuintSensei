@@ -66,7 +66,9 @@ function normalizeEndpoint(value) {
     if (url.username || url.password || url.search || url.hash) {
         throw new Error("Remove credentials, query strings, and fragments from endpoint URLs.");
     }
-    return url.toString().replace(/\/+$/, "");
+    let endpoint = url.toString();
+    while (endpoint.endsWith("/")) endpoint = endpoint.slice(0, -1);
+    return endpoint;
 }
 
 function openSettings() {
