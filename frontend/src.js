@@ -215,7 +215,6 @@ form.addEventListener("submit", async (event) => {
     responseAudio.removeAttribute("src");
 
     setTeacher(teacher_now, "think");
-    setBoardText("Let me think about that...");
     setStatus("Generating an explanation and preparing Miku's voice...");
 
     try {
