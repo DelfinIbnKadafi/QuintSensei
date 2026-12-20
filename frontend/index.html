@@ -1,52 +1,123 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QuintSensei</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuintSensei</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <main class="container">
+        <header class="app-header">
+            <div>
+                <h1>QuintSensei</h1>
+                <p class="subtitle">Your personal learning nook</p>
+            </div>
+            <button type="button" class="settings-trigger" id="settings-toggle" aria-haspopup="dialog">
+                Settings
+            </button>
+        </header>
 
-<div class="container">
+        <section class="board" aria-label="Lesson board">
+            <div class="board-content" id="board" aria-live="polite"></div>
+            <img id="teacher" class="teacher" src="" alt="Miku">
+        </section>
 
-    <div class="board">
-        <div class="board-content" id="board"></div>
-            <img
-                id="teacher"
-                class="teacher"
-                src=""
-                alt="Teacher"
+        <form class="controls" id="form">
+            <button
+                type="button"
+                class="mic"
+                id="mic"
+                aria-label="Start voice recognition"
+                aria-pressed="false"
+                title="Start voice recognition"
+            >🎤</button>
+
+            <input
+                type="text"
+                id="input"
+                placeholder="Ask something..."
+                autocomplete="off"
+                maxlength="4000"
+                aria-label="Your question"
             >
-    </div>
 
+            <button class="send" id="send-button" type="submit">Send</button>
+        </form>
 
-    <form class="controls" id="form">
+        <audio id="response-audio" class="response-audio" controls preload="none" hidden></audio>
+        <p class="info" id="voice-status" role="status" aria-live="polite">
+            Open Settings to add your TTS and RVC API keys.
+        </p>
+    </main>
 
-        <button type="button" class="mic" id="mic" aria-label="Start voice recognition" aria-pressed="false" title="Start voice recognition">
-            🎤
-        </button>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+        <form id="settings-form">
+            <div class="settings-heading">
+                <div>
+                    <h2 id="settings-title">Settings</h2>
+                    <p>Connect your local voice services.</p>
+                </div>
+                <button type="button" class="close-settings" id="settings-close" aria-label="Close settings">×</button>
+            </div>
 
-        <input
-            type="text"
-            id="input"
-            placeholder="Ask something..."
-            autocomplete="off"
-        >
+            <label for="character-select">Character</label>
+            <select id="character-select" name="character">
+                <option value="miku">Miku Nakano</option>
+            </select>
 
-        <button class="send" type="submit">
-            Send
-        </button>
+            <label for="tts-endpoint">TTS endpoint</label>
+            <input
+                id="tts-endpoint"
+                name="tts_endpoint"
+                type="url"
+                value="http://localhost:7771"
+                placeholder="http://localhost:7771"
+                required
+            >
 
-    </form>
+            <label for="tts-api-key">TTS API key</label>
+            <input
+                id="tts-api-key"
+                name="tts_api_key"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter your TTS key"
+            >
 
-    <p class="info" id="voice-status" role="status" aria-live="polite"></p>
+            <label for="rvc-endpoint">RVC endpoint</label>
+            <input
+                id="rvc-endpoint"
+                name="rvc_endpoint"
+                type="url"
+                value="http://localhost:7772"
+                placeholder="http://localhost:7772"
+                required
+            >
 
-</div>
+            <label for="rvc-api-key">RVC API key</label>
+            <input
+                id="rvc-api-key"
+                name="rvc_api_key"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter your RVC key"
+            >
 
-<script src="src.js"></script>
+            <p class="settings-note">
+                Settings are stored in this browser. API keys are not encrypted. The TTS and RVC services must
+                access the same project output folders because the current service API passes file paths.
+            </p>
 
+            <div class="settings-actions">
+                <button type="button" class="cancel-settings" id="settings-cancel">Cancel</button>
+                <button type="submit" class="save-settings">Save settings</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="src.js"></script>
 </body>
 </html>

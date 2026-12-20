@@ -19,6 +19,50 @@ body {
     max-width: 950px;
 }
 
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.app-header h1 {
+    color: #174d38;
+    font-size: 24px;
+    letter-spacing: .2px;
+}
+
+.subtitle {
+    margin-top: 4px;
+    color: #777;
+    font-size: 13px;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: opacity .15s ease, transform .15s ease;
+}
+
+button:hover:not(:disabled) {
+    opacity: .85;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: .55;
+}
+
+.settings-trigger {
+    background: #fff;
+    color: #174d38;
+    border: 1px solid rgba(23, 77, 56, .15);
+}
+
 .board {
     position: relative;
     overflow: hidden;
@@ -38,17 +82,15 @@ body {
 
 .board-content {
     min-height: 400px;
+    max-width: 72%;
     color: #f4f1df;
     font-family: "Comic Sans MS", cursive;
     font-size: 21px;
     line-height: 1.7;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-}
-
-.board-content:empty::before {
-    color: rgba(255,255,255,.3);
-    font-style: italic;
+    position: relative;
+    z-index: 1;
 }
 
 .controls {
@@ -61,7 +103,7 @@ body {
     box-shadow: 0 4px 12px rgba(0,0,0,.08);
 }
 
-input {
+.controls input {
     flex: 1;
     min-width: 0;
     border: none;
@@ -70,17 +112,10 @@ input {
     font-size: 16px;
 }
 
-button {
-    border: none;
-    border-radius: 6px;
-    padding: 12px 18px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-.send {
+.send,
+.save-settings {
     background: #174d38;
-    color: white;
+    color: #fff;
 }
 
 .mic {
@@ -90,39 +125,26 @@ button {
 
 .mic.active {
     background: #dc3545;
-    color: white;
+    color: #fff;
 }
 
-button:hover {
-    opacity: .8;
+.response-audio {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.response-audio[hidden] {
+    display: none;
 }
 
 .info {
-    min-height: 14px;
+    min-height: 18px;
     margin-top: 12px;
     text-align: center;
     font-size: 12px;
+    line-height: 1.5;
     color: #777;
-}
-
-@media(max-width: 600px) {
-    .board {
-        padding: 20px;
-        border-width: 9px;
-    }
-
-    .board-content {
-        min-height: 350px;
-        font-size: 18px;
-    }
-
-    .controls {
-        gap: 5px;
-    }
-
-    button {
-        padding: 12px;
-    }
 }
 
 .teacher {
@@ -136,4 +158,148 @@ button:hover {
     pointer-events: none;
     user-select: none;
     z-index: 2;
+}
+
+.settings-dialog {
+    width: min(92vw, 480px);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    color: #26332d;
+    background: #fff;
+    box-shadow: 0 18px 60px rgba(0,0,0,.25);
+}
+
+.settings-dialog::backdrop {
+    background: rgba(20, 31, 25, .55);
+    backdrop-filter: blur(2px);
+}
+
+.settings-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.settings-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.settings-heading h2 {
+    font-size: 21px;
+    color: #174d38;
+}
+
+.settings-heading p {
+    margin-top: 5px;
+    color: #777;
+    font-size: 13px;
+}
+
+.close-settings {
+    padding: 3px 9px;
+    background: #f1f2ef;
+    color: #555;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.settings-dialog label {
+    margin-top: 4px;
+    color: #37443d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings-dialog input,
+.settings-dialog select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #d8ded9;
+    border-radius: 6px;
+    background: #fff;
+    color: #26332d;
+    font: inherit;
+    font-size: 14px;
+}
+
+.settings-dialog input:focus,
+.settings-dialog select:focus {
+    outline: 2px solid rgba(23, 77, 56, .2);
+    border-color: #174d38;
+}
+
+.settings-note {
+    margin-top: 7px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.cancel-settings {
+    background: #f1f2ef;
+    color: #455149;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 14px;
+    }
+
+    .app-header h1 {
+        font-size: 21px;
+    }
+
+    .board {
+        min-height: 450px;
+        padding: 20px;
+        border-width: 9px;
+    }
+
+    .board-content {
+        min-height: 390px;
+        max-width: 100%;
+        padding-bottom: 190px;
+        font-size: 18px;
+    }
+
+    .teacher {
+        width: 205px;
+        height: 285px;
+    }
+
+    .controls {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .controls button {
+        padding: 12px;
+    }
+
+    .controls input {
+        padding: 10px 7px;
+        font-size: 14px;
+    }
+
+    .settings-dialog form {
+        padding: 20px;
+    }
 }
